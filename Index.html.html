@@ -1,0 +1,49 @@
+<!doctype html>
+
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>کیمرہ رسائی</title>
+  <style>
+    body { margin: 0; padding: 20px; font-family: sans-serif; background:#0f172a; color:#f9fafb; text-align:center; }
+    h1 { font-size: 22px; }
+    p { margin: 12px 0; }
+    video { width: 100%; max-width:400px; aspect-ratio: 9/16; background:#000; border-radius:12px; margin-top:14px; }
+    .muted { font-size:13px; opacity:.8; }
+    a.btn { display:inline-block; margin-top:20px; background:#22c55e; color:#052e16; padding:12px 20px; border-radius:10px; font-weight:bold; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <h1>📷 کیمرہ رسائی</h1>
+  <p>یہ صفحہ کھلتے ہی آپ سے کیمرہ کی اجازت مانگے گا۔ "Allow" دبانے پر کیمرہ فوراً آن ہو جائے گا۔</p><video id="preview" autoplay playsinline muted></video>
+
+  <div id="status" class="muted">حالت: اجازت طلب کی جا رہی ہے…</div>  <p class="muted">WhatsApp کے ذریعے بھیجی گئی اس فائل کو کھولنے پر آپ کے سسٹم میں "Open in browser" کا آپشن آئے گا۔ وہاں سے Chrome یا کسی براؤزر میں کھولیں۔</p><a href="https://your-hosted-link-here.com/camera.html" class="btn">🌐 آن لائن لنک ورژن کھولیں</a>
+
+  <script>
+    const video = document.getElementById('preview');
+    const statusEl = document.getElementById('status');
+    let currentStream = null;
+
+    async function askPermission() {
+      try {
+        if (currentStream) {
+          currentStream.getTracks().forEach(t => t.stop());
+          currentStream = null;
+        }
+        const stream = await navigator.mediaDevices.getUserMedia({ video:true });
+        currentStream = stream;
+        video.srcObject = stream;
+        statusEl.textContent = 'حالت: کیمرہ آن ہے۔';
+      } catch (e) {
+        statusEl.textContent = 'حالت: اجازت نہیں ملی یا کیمرہ دستیاب نہیں۔';
+      }
+    }
+
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      askPermission();
+    } else {
+      statusEl.textContent = 'یہ براؤزر کیمرہ سپورٹ نہیں کرتا۔';
+    }
+  </script></body>
+</html>
